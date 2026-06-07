@@ -16,9 +16,9 @@ type Componente = (String, Float)
 type Truco = Plato -> Plato
 
 endulzar :: Float -> Truco
-endulzar gramos plato = plato { componentes = [("azucar", gramos)] ++ componentes plato }
+endulzar gramos plato = plato { componentes = [("azucar", gramos)] : componentes plato }
 salar :: Float -> Truco
-salar gramos plato = plato { componentes = ("sal", gramos) ++ componentes plato }
+salar gramos plato = plato { componentes = ("sal", gramos) : componentes plato }
 darSabor :: Float -> Float -> Truco
 darSabor gramosSal gramosAzucar = salar gramosSal . endulzar gramosAzucar
 duplicarPorcion :: Truco
@@ -95,3 +95,30 @@ participanteEstrella [p] = p
 participanteEstrella (p1:p2:ps)
     | esMejorQue (cocinar p1) (cocinar p2) = participanteEstrella (p1:ps)
     | otherwise = participanteEstrella (p2:ps)
+
+-- Parte D 
+
+armarComponente::Int->Componente
+armarComponente n = ("ingredientes" ++ show n, n)
+
+Platinum::Plato
+Platinum = unPlato {
+    dificultad = 10,
+    componentes = map armarComponente[1...]
+}
+
+-- Preguntas 
+{-
+1. Endulzar, salar y darSabor funcionan 
+como agregan un componente al principio de la lista usando : (el nuevo elemento se pone primero) y al ser la evaluacion vaga no necesita recorrer toda la lista 
+ DuplicarPorcion no termina 
+ al usar map tendrias que modificar todos los elementos de la lista por lo tanto nunca terminaria 
+ simplificar no termina como tenemos que calcular todos los que tienen mas de 5 componentes con el length  se queda trabado en esa parte calculando de forma infinita y la funcion no se podria ejecutar  nunca termina 
+ esVegano y SinTac no terminan
+ salvo que encuentren un elemento que cumpla con las condiciones en ese caso terminaria al primero que encuentre por que use any
+ esComplejo no termina 
+ se queda colgado en el length de tienemuchoscomponentes
+ noAptoHipertension no termina por que tiene un filter y se queda calculando de forma infinita
+ esMejorQue no termina
+ por que pesoTotal ejecuta un sum sobre la lista de componentes como esta es infinita nunca termina
+-}
